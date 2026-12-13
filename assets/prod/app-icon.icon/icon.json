@@ -1,0 +1,23 @@
+{
+  "fill": {
+    "solid": "srgb:0.07059,0.09412,0.14902,1.00000"
+  },
+  "groups": [
+    {
+      "layers": [
+        {
+          "image-name": "text.svg",
+          "name": "FIDARYN symbol",
+          "position": {
+            "scale": 16,
+            "translation-in-points": [0, 0]
+          }
+        }
+      ]
+    }
+  ],
+  "supported-platforms": {
+    "circles": ["watchOS"],
+    "squares": "shared"
+  }
+}

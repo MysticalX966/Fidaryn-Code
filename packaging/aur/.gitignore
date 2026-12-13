@@ -1,0 +1,9 @@
+src/
+pkg/
+*.AppImage
+*.pkg.tar.zst
+.SRCINFO
+fidaryn-bin-*.png
+fidaryn-bin-*-LICENSE
+fidaryn-nightly-bin-*.png
+fidaryn-nightly-bin-*-LICENSE

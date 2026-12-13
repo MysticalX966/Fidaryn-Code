@@ -1,0 +1,9 @@
+{
+  "platforms": ["apple", "android"],
+  "apple": {
+    "modules": ["FidarynComposerEditorModule"]
+  },
+  "android": {
+    "modules": ["expo.modules.fidaryncomposereditor.FidarynComposerEditorModule"]
+  }
+}

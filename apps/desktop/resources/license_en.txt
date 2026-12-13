@@ -1,0 +1,47 @@
+Terms of Use for FIDARYN Code Desktop
+
+Version 1 · 3 December 2026
+
+1. Provider and scope
+
+FIDARYN Code is a product of FIDARYN. You can contact us at contact@fidaryn-code.com. Further provider details are available in the legal notice (https://fidaryn-code.com/en/legal-notice/).
+
+These terms govern the provision and use of the desktop edition we offer, including its local server component. They apply to consumers and businesses. If you act for an organisation, you must have authority to accept these terms on its behalf.
+
+Services offered separately, such as hosted accounts, cloud services, connection brokers or leaderboards, are subject to the terms stated for the relevant offer. Paid services require a separate agreement.
+
+2. Features and updates
+
+FIDARYN Code is a development interface for coding agents. The features available are described for each edition. Depending on the feature, you may need a separate installation, an account, credentials, an internet connection or a compatible device.
+
+We charge no fee for the desktop download. Third-party subscriptions and model credits are available separately. We provide required updates, including security updates, and inform you about them to the extent required by law or contract. Statutory rights relating to defects, failure to supply and changes to a digital product supplied on an ongoing basis remain unaffected.
+
+3. Open-source licences
+
+Rights to use the source code and bundled open-source components are governed by the applicable licences and notices. Your rights under those licences remain unaffected. You may use, modify and redistribute MIT-licensed components in accordance with the MIT Licence.
+
+Use of names and marks permitted by law remains available. Any other use of our names or logos to identify your own offerings requires separate permission.
+
+4. Third parties, accounts and costs
+
+Third-party agents, model providers, repository services and other integrations are governed by the relevant service's terms and privacy notices. You choose the service and use the accounts or credentials it requires. The provider sets its prices, quotas and features. Automated calls, background runs and retries can also use quota or incur charges. Cost figures displayed in FIDARYN Code are estimates. Billing is governed by your agreement with the relevant provider.
+
+Depending on the chosen service and task, prompts, selected files, snippets of code, tool outputs or information needed to sign in may be sent to that service. If you continue a task with another external provider, existing task context may also be sent to that provider, depending on the feature and your settings. Local and self-hosted installations can also contact external services when you configure or use them accordingly.
+
+5. Work environments and agent actions
+
+You may use FIDARYN Code with files, repositories, accounts and systems that you are authorised to use and work on. Give agents access to confidential information or third-party data only within the applicable permissions.
+
+Depending on its configuration, an agent can read or change files, run commands and call connected services. Review the selected work environment and permissions during setup. If you enable automatic approvals or background features, actions may run without individual confirmation or while the interface is closed. AI outputs may contain errors or omissions. Review generated code and changes before using them in production. Back up important work before allowing agents to make changes to production systems. Our statutory and contractual obligations remain unaffected.
+
+6. Your content and privacy
+
+Your rights in files, source code, prompts and other existing content you provide remain with you or the respective rights holders. These terms transfer none of those rights to us. Rights in AI outputs and their permitted uses depend on applicable law and, where relevant, the terms of the service involved and third-party rights.
+
+The website privacy notice (https://fidaryn-code.com/en/privacy/) explains how personal data is processed when you visit our website. The separate FIDARYN Code Desktop privacy notice covers data processing in the desktop edition. Where processing requires consent under data protection law, we obtain that consent separately.
+
+7. Liability and consumer rights
+
+Our liability is governed by applicable law. This preserves, in particular, claims for intentional or grossly negligent breaches of duty, for death, personal injury or harm to health, and under applicable product liability law.
+
+Consumers retain their statutory rights. Where applicable, these include remedies for defects or failure to supply, rights to updates required by law and a statutory right of withdrawal. Where withdrawal information is required, we provide it separately.

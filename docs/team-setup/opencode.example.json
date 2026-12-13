@@ -1,0 +1,65 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "providers": {
+    "ollama-cloud": {
+      "name": "Ollama Cloud",
+      "env": ["OLLAMA_API_KEY"],
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "https://ollama.com/v1"
+      },
+      "models": {
+        "deepseek-v4.1-flash": {
+          "name": "DeepSeek V4.1 Flash",
+          "capabilities": {
+            "tools": true
+          }
+        }
+      }
+    },
+    "anthropic-api": {
+      "name": "Anthropic API",
+      "env": ["ANTHROPIC_API_KEY"],
+      "package": "@opencode/ai/providers/anthropic",
+      "settings": {
+        "baseURL": "https://api.anthropic.com/v1"
+      },
+      "models": {
+        "claude-opus-5-5": {
+          "name": "Claude Opus 5.5",
+          "capabilities": {
+            "tools": true
+          }
+        },
+        "claude-sonnet-5-5": {
+          "name": "Claude Sonnet 5.5",
+          "capabilities": {
+            "tools": true
+          }
+        }
+      }
+    },
+    "openai-api": {
+      "name": "OpenAI API",
+      "env": ["OPENAI_API_KEY"],
+      "package": "@opencode/ai/providers/openai/responses",
+      "settings": {
+        "baseURL": "https://api.openai.com/v1"
+      },
+      "models": {
+        "gpt-6.2-sol": {
+          "name": "GPT-6.2 Sol",
+          "capabilities": {
+            "tools": true
+          }
+        },
+        "gpt-6.2-astra": {
+          "name": "GPT-6.2 Astra",
+          "capabilities": {
+            "tools": true
+          }
+        }
+      }
+    }
+  }
+}

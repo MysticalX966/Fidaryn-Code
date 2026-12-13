@@ -1,0 +1,67 @@
+# Secret scan for FIDARYN Code: gitleaks' built-in rules plus rules for our own infrastructure.
+# Owner-specific values (exact hostnames, e-mail) live in a runner-local file so this file
+# does not leak them itself; see .forgejo/workflows/ci.yml.
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "tailscale-magicdns-host"
+description = "Tailnet MagicDNS hostname (private network address)"
+regex = '''\b[a-z0-9-]+\.tail[0-9a-f]{4,}\.ts\.net\b'''
+keywords = [".ts.net"]
+
+[[rules]]
+id = "tailscale-ip-with-port"
+description = "Tailscale address with a port, usually a private service URL"
+regex = '''\b100\.(?:6[4-9]|[7-9][0-9]|1[01][0-9]|12[0-7])\.\d{1,3}\.\d{1,3}:\d{2,5}\b'''
+keywords = ["100."]
+
+[[rules]]
+id = "forgejo-access-token"
+description = "Forgejo / Gitea access token"
+regex = '''(?i)(?:forgejo|gitea|token)[\w"' ]{0,20}[:=]\s*["']?([0-9a-f]{40})\b'''
+secretGroup = 1
+keywords = ["forgejo", "gitea", "token"]
+
+[[rules]]
+id = "context7-api-key"
+description = "Context7 API key"
+regex = '''\bctx7sk-[A-Za-z0-9-]{20,}\b'''
+keywords = ["ctx7sk-"]
+
+[[rules]]
+id = "windows-user-profile-path"
+description = "Absolute Windows path into a personal user profile or local drive layout"
+regex = '''(?i)\b[A-Z]:[\\/]{1,2}(?:Users[\\/]{1,2}[A-Za-z0-9._-]+[\\/]|AI[\\/]|FIDARYN[ _-])'''
+keywords = [
+  ":\\users",
+  ":/users",
+  ":\\\\users",
+  ":\\ai\\",
+  ":/ai/",
+  ":\\\\ai",
+  ":\\fidaryn",
+  ":/fidaryn",
+  ":\\\\fidaryn",
+]
+
+# Upstream fixtures, vendored references and generated catalogs are not ours to scan.
+[[allowlists]]
+description = "vendored code, fixtures, tests and generated files"
+paths = [
+  '''^\.repos/''',
+  '''(?:^|/)node_modules/''',
+  '''\.(?:test|spec)\.[cm]?[jt]sx?$''',
+  '''(?:^|/)(?:fixtures|__fixtures__|__snapshots__)/''',
+  '''(?:^|/)i18n/translations/''',
+  '''^patches/''',
+  '''^evals/[^/]+/cases/''',
+  '''^packages/shared/src/keybindings\.ts$''',
+  '''^apps/mobile/src/features/showcase/''',
+]
+
+# Public, publishable identifiers by design (Clerk publishable key, OAuth client id).
+[[allowlists]]
+description = "public build identifiers"
+paths = ['''^\.env\.example$''']

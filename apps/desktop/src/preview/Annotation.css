@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--fidaryn-font-sans);
+  --font-mono: var(--fidaryn-font-mono);
+  --color-background: var(--fidaryn-background);
+  --color-foreground: var(--fidaryn-foreground);
+  --color-popover: var(--fidaryn-popover);
+  --color-popover-foreground: var(--fidaryn-popover-foreground);
+  --color-primary: var(--fidaryn-primary);
+  --color-primary-foreground: var(--fidaryn-primary-foreground);
+  --color-muted: var(--fidaryn-muted);
+  --color-muted-foreground: var(--fidaryn-muted-foreground);
+  --color-accent: var(--fidaryn-accent);
+  --color-accent-foreground: var(--fidaryn-accent-foreground);
+  --color-border: var(--fidaryn-border);
+  --color-input: var(--fidaryn-input);
+  --color-ring: var(--fidaryn-ring);
+  --radius-sm: calc(var(--fidaryn-radius) - 4px);
+  --radius-md: calc(var(--fidaryn-radius) - 2px);
+  --radius-lg: var(--fidaryn-radius);
+  --radius-xl: calc(var(--fidaryn-radius) + 4px);
+  --radius-2xl: calc(var(--fidaryn-radius) + 8px);
+}
+
+:host {
+  --fidaryn-font-sans:
+    "DM Sans Variable", "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui,
+    sans-serif;
+  --fidaryn-font-mono:
+    "SF Mono", "SFMono-Regular", "JetBrains Mono", Consolas, "Liberation Mono", Menlo, monospace;
+  --fidaryn-radius: 0.625rem;
+  --fidaryn-background: white;
+  --fidaryn-foreground: oklch(0.269 0 0);
+  --fidaryn-popover: white;
+  --fidaryn-popover-foreground: oklch(0.269 0 0);
+  --fidaryn-primary: oklch(0.488 0.217 264);
+  --fidaryn-primary-foreground: white;
+  --fidaryn-destructive: oklch(0.577 0.245 27.325);
+  --fidaryn-muted: rgb(0 0 0 / 4%);
+  --fidaryn-muted-foreground: oklch(0.556 0 0);
+  --fidaryn-accent: rgb(0 0 0 / 4%);
+  --fidaryn-accent-foreground: oklch(0.269 0 0);
+  --fidaryn-border: rgb(0 0 0 / 8%);
+  --fidaryn-input: rgb(0 0 0 / 10%);
+  --fidaryn-ring: oklch(0.488 0.217 264);
+  color: var(--fidaryn-foreground);
+  font-family: var(--fidaryn-font-sans);
+}
+
+* {
+  box-sizing: border-box;
+  border-color: var(--fidaryn-border);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--fidaryn-ring) 72%, transparent);
+  outline-offset: -2px;
+}
+
+/* Utility display classes must not override the native hidden state. */
+[hidden] {
+  display: none !important;
+}
