@@ -1,0 +1,10 @@
+{
+  "platforms": ["apple", "android"],
+  "apple": {
+    "modules": ["FidarynVoiceTranscriptionModule"],
+    "podspecPath": "ios/FidarynVoiceTranscription.podspec"
+  },
+  "android": {
+    "modules": ["expo.modules.fidarynvoicetranscription.FidarynVoiceTranscriptionModule"]
+  }
+}

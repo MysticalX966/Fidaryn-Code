@@ -1,0 +1,10 @@
+{
+  "platforms": ["apple", "android"],
+  "apple": {
+    "modules": ["FidarynTerminalModule"],
+    "podspecPath": "FidarynTerminalNative.podspec"
+  },
+  "android": {
+    "modules": ["expo.modules.fidarynterminal.FidarynTerminalModule"]
+  }
+}
