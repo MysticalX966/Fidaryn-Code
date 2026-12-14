@@ -1,0 +1,4 @@
+interface:
+  display_name: "FIDARYN App Testing"
+  short_description: "Test web and desktop in FIDARYN's Browser panel"
+  default_prompt: "Use $test-fidaryn-app to verify the affected web or desktop flow through FIDARYN's Browser panel."

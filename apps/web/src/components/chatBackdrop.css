@@ -1,0 +1,15 @@
+/* Copper line backdrop shared with the FIDARYN DevOps Leitstelle. */
+[data-workspace-chat] [data-workspace-area="conversation"] {
+  --chat-backdrop-lines: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1600 900%22 preserveAspectRatio=%22xMaxYMax slice%22 fill=%22none%22 stroke=%22%23C8804F%22 stroke-linecap=%22round%22%3E%3Cg opacity=%22.55%22%3E%3Cpath stroke-width=%225%22 opacity=%22.07%22 d=%22M-50 780C300 700 600 860 900 760S1400 600 1650 690%22/%3E%3Cpath stroke-width=%225%22 opacity=%22.06%22 d=%22M700 920C900 760 1200 800 1650 420%22/%3E%3Cpath stroke-width=%221%22 opacity=%22.5%22 d=%22M-50 780C300 700 600 860 900 760S1400 600 1650 690%22/%3E%3Cpath stroke-width=%22.8%22 opacity=%22.38%22 d=%22M-50 820C280 760 640 900 940 790S1380 660 1650 740%22/%3E%3Cpath stroke-width=%22.8%22 opacity=%22.28%22 d=%22M-50 860C320 800 620 930 980 830S1420 720 1650 790%22/%3E%3Cpath stroke-width=%22.8%22 opacity=%22.34%22 d=%22M-50 720C350 620 560 820 860 720S1350 520 1650 620%22/%3E%3Cpath stroke-width=%22.6%22 opacity=%22.24%22 d=%22M-50 660C300 560 520 760 820 660S1300 420 1650 520%22/%3E%3Cpath stroke-width=%22.8%22 opacity=%22.3%22 d=%22M700 920C900 760 1200 800 1650 420%22/%3E%3Cpath stroke-width=%22.6%22 opacity=%22.22%22 d=%22M900 920C1050 800 1300 780 1650 560%22/%3E%3C/g%3E%3C/svg%3E");
+  background-image: var(--chat-backdrop-lines);
+  background-repeat: no-repeat;
+  background-position: right bottom;
+  background-size: cover;
+  /* Anchored to the window so side-by-side chats share one continuous image. */
+  background-attachment: fixed;
+}
+
+.dark [data-workspace-chat] [data-workspace-area="conversation"] {
+  --chat-backdrop-lines: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 1600 900%22 preserveAspectRatio=%22xMaxYMax slice%22 fill=%22none%22 stroke=%22%23C8804F%22 stroke-linecap=%22round%22%3E%3Cg opacity=%22.8%22%3E%3Cpath stroke-width=%225%22 opacity=%22.07%22 d=%22M-50 780C300 700 600 860 900 760S1400 600 1650 690%22/%3E%3Cpath stroke-width=%225%22 opacity=%22.06%22 d=%22M700 920C900 760 1200 800 1650 420%22/%3E%3Cpath stroke-width=%221%22 opacity=%22.5%22 d=%22M-50 780C300 700 600 860 900 760S1400 600 1650 690%22/%3E%3Cpath stroke-width=%22.8%22 opacity=%22.38%22 d=%22M-50 820C280 760 640 900 940 790S1380 660 1650 740%22/%3E%3Cpath stroke-width=%22.8%22 opacity=%22.28%22 d=%22M-50 860C320 800 620 930 980 830S1420 720 1650 790%22/%3E%3Cpath stroke-width=%22.8%22 opacity=%22.34%22 d=%22M-50 720C350 620 560 820 860 720S1350 520 1650 620%22/%3E%3Cpath stroke-width=%22.6%22 opacity=%22.24%22 d=%22M-50 660C300 560 520 760 820 660S1300 420 1650 520%22/%3E%3Cpath stroke-width=%22.8%22 opacity=%22.3%22 d=%22M700 920C900 760 1200 800 1650 420%22/%3E%3Cpath stroke-width=%22.6%22 opacity=%22.22%22 d=%22M900 920C1050 800 1300 780 1650 560%22/%3E%3C/g%3E%3C/svg%3E");
+  background-image: var(--chat-backdrop-lines), linear-gradient(#0e1623, #0e1623);
+}

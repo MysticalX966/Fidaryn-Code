@@ -1,0 +1,20 @@
+{
+  "platforms": ["apple", "android"],
+  "apple": {
+    "modules": ["FidarynNativeControlsModule", "FidarynKeyboardCommandsModule"],
+    "appDelegateSubscribers": [
+      "FidarynWorkspaceOrientationSubscriber",
+      "FidarynMenuDismissTouchGateSubscriber",
+      "FidarynBackgroundGraceSubscriber"
+    ]
+  },
+  "android": {
+    "modules": [
+      "expo.modules.fidarynnativecontrols.FidarynNativeControlsModule",
+      "expo.modules.fidarynnativecontrols.FidarynWorkspaceNavigationModule",
+      "expo.modules.fidarynnativecontrols.FidarynKeyboardCommandsModule",
+      "expo.modules.fidarynnativecontrols.FidarynFoldPostureModule",
+      "expo.modules.fidarynnativecontrols.FidarynSecretInputModule"
+    ]
+  }
+}

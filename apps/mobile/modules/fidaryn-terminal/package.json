@@ -1,0 +1,17 @@
+{
+  "name": "@fidaryn/mobile-terminal-native",
+  "version": "0.0.0",
+  "private": true,
+  "expo-module": {
+    "ios": {
+      "modules": [
+        "FidarynTerminalModule"
+      ]
+    },
+    "android": {
+      "modules": [
+        "expo.modules.fidarynterminal.FidarynTerminalModule"
+      ]
+    }
+  }
+}

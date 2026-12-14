@@ -1,0 +1,14 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "ARK85ZXQ4Z.com.fidaryn.code",
+          "ARK85ZXQ4Z.com.fidaryn.code.preview",
+          "ARK85ZXQ4Z.com.fidaryn.code.dev"
+        ],
+        "components": [{ "/": "/threads/*" }]
+      }
+    ]
+  }
+}
