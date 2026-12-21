@@ -1,0 +1,47 @@
+Nutzungsbedingungen für FIDARYN Code Desktop
+
+Fassung 1 · 3. Dezember 2026
+
+1. Anbieter und Geltungsbereich
+
+FIDARYN Code ist ein Produkt von FIDARYN. Sie erreichen uns unter contact@fidaryn-code.com. Weitere Anbieterangaben finden Sie im Impressum (https://fidaryn-code.com/de/impressum/).
+
+Diese Bedingungen gelten für die Bereitstellung und Nutzung der von uns angebotenen Desktop-Ausgabe einschließlich ihrer lokalen Serverkomponente. Sie gelten für Verbraucher und Unternehmen. Wenn Sie für eine Organisation handeln, benötigen Sie die Befugnis, diese Bedingungen in ihrem Namen anzunehmen.
+
+Für separat angebotene Dienste, etwa gehostete Konten, Cloud-, Vermittlungs- oder Ranglistendienste, gelten die beim jeweiligen Angebot angegebenen Bedingungen. Kostenpflichtige Leistungen setzen eine gesonderte Vereinbarung voraus.
+
+2. Leistungsumfang und Aktualisierungen
+
+FIDARYN Code ist eine Entwicklungsoberfläche für Coding-Agenten. Die verfügbaren Funktionen ergeben sich aus der Beschreibung der jeweiligen Ausgabe. Je nach Funktion können eine gesonderte Installation, ein Konto, Zugangsdaten, eine Internetverbindung oder ein geeignetes Gerät erforderlich sein.
+
+Für den Desktop-Download erheben wir kein Entgelt. Abonnements und Modellguthaben von Drittanbietern sind separat erhältlich. Wir stellen erforderliche Aktualisierungen einschließlich Sicherheitsaktualisierungen bereit und informieren Sie darüber, soweit dies gesetzlich oder vertraglich geschuldet ist. Die gesetzlichen Rechte bei Mängeln, unterbliebener Bereitstellung und Änderungen eines dauerhaft bereitgestellten digitalen Produkts bleiben unberührt.
+
+3. Open-Source-Lizenzen
+
+Die Nutzungsrechte am Quellcode und an mitgelieferten Open-Source-Komponenten richten sich nach den jeweils geltenden Lizenzen und Lizenzhinweisen. Ihre Rechte aus diesen Lizenzen bleiben unberührt. MIT-lizenzierte Bestandteile dürfen Sie nach Maßgabe der MIT-Lizenz verwenden, ändern und weitergeben.
+
+Gesetzlich zulässige Namens- und Markennutzungen bleiben möglich. Eine darüber hinausgehende Verwendung unserer Namen und Logos zur Kennzeichnung eigener Angebote bedarf einer gesonderten Erlaubnis.
+
+4. Drittanbieter, Konten und Kosten
+
+Für externe Agenten, Modellanbieter, Repository-Dienste und andere Drittintegrationen gelten die Bedingungen und Datenschutzhinweise des jeweiligen Dienstes. Sie wählen den Dienst und verwenden die dafür vorgesehenen Konten oder Zugangsdaten. Preise, Kontingente und Funktionsumfang bestimmt der jeweilige Anbieter. Auch automatische Aufrufe, Hintergrundläufe und erneute Versuche können Kontingente verbrauchen oder Kosten auslösen. Kostenanzeigen in FIDARYN Code sind Schätzungen. Für die Abrechnung gilt die Vereinbarung mit dem jeweiligen Anbieter.
+
+Je nach gewähltem Dienst und Aufgabe können beispielsweise Prompts, ausgewählte Dateien, Codeausschnitte, Werkzeugausgaben oder die für die Anmeldung erforderlichen Daten an den betreffenden Dienst übermittelt werden. Wenn Sie eine Aufgabe mit einem anderen externen Anbieter fortsetzen, kann je nach Funktion und Einstellungen auch bereits vorhandener Aufgabenkontext an diesen Anbieter übermittelt werden. Lokale und selbst betriebene Installationen können ebenfalls externe Dienste ansprechen, wenn Sie diese entsprechend konfigurieren oder verwenden.
+
+5. Arbeitsumgebungen und Agentenaktionen
+
+Sie dürfen FIDARYN Code mit Dateien, Repositories, Konten und Systemen verwenden, zu deren Nutzung und Bearbeitung Sie berechtigt sind. Geben Sie Agenten Zugriff auf vertrauliche Informationen oder Daten Dritter nur im Rahmen der dafür geltenden Berechtigungen.
+
+Je nach Konfiguration kann ein Agent Dateien lesen oder ändern, Befehle ausführen und verbundene Dienste aufrufen. Prüfen Sie beim Einrichten die gewählte Arbeitsumgebung und die erteilten Berechtigungen. Soweit Sie automatische Freigaben oder Hintergrundfunktionen aktivieren, können Aktionen ohne Einzelbestätigung oder bei geschlossener Oberfläche ausgeführt werden. KI-Ausgaben können fehlerhaft oder unvollständig sein. Prüfen Sie erzeugten Code und Änderungen vor einer Übernahme in produktive Systeme. Sichern Sie wichtige Arbeitsstände, bevor Sie Agenten Änderungen an produktiven Systemen erlauben. Unsere gesetzlichen und vertraglichen Pflichten bleiben unberührt.
+
+6. Ihre Inhalte und Datenschutz
+
+Ihre Rechte an eingebrachten Dateien, Quellcode, Prompts und anderen vorhandenen Inhalten bleiben bei Ihnen beziehungsweise den jeweiligen Rechteinhabern. Diese Bedingungen bewirken keine Übertragung dieser Rechte an uns. Welche Rechte an KI-Ausgaben bestehen und wie diese verwendet werden dürfen, richtet sich nach dem anwendbaren Recht sowie gegebenenfalls nach den Bedingungen des beteiligten Dienstes und den Rechten Dritter.
+
+Die Datenschutzhinweise zur Website (https://fidaryn-code.com/de/datenschutz/) erläutern die Datenverarbeitung beim Besuch unserer Website. Maßgeblich für die Datenverarbeitung in der Desktop-Ausgabe sind die gesondert bereitgestellten Datenschutzhinweise für FIDARYN Code Desktop. Soweit eine Verarbeitung eine datenschutzrechtliche Einwilligung erfordert, holen wir diese gesondert ein.
+
+7. Haftung und Verbraucherrechte
+
+Für unsere Haftung gelten die gesetzlichen Vorschriften. Insbesondere bleiben Ansprüche wegen vorsätzlicher oder grob fahrlässiger Pflichtverletzungen, wegen Verletzung des Lebens, des Körpers oder der Gesundheit sowie nach dem jeweils anwendbaren Produkthaftungsrecht unberührt.
+
+Verbraucher behalten ihre gesetzlichen Rechte, insbesondere gegebenenfalls Ansprüche wegen Mängeln oder unterbliebener Bereitstellung, Rechte auf die gesetzlich vorgesehenen Aktualisierungen und ein gesetzliches Widerrufsrecht. Soweit eine Widerrufsbelehrung erforderlich ist, erhalten Sie diese gesondert.

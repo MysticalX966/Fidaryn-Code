@@ -1,0 +1,20 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "cxxNamespace": ["fidarynhighlights"],
+  "ios": {
+    "iosModuleName": "FidarynHighlightsNative"
+  },
+  "android": {
+    "androidNamespace": ["fidarynhighlights"],
+    "androidCxxLibName": "fidarynhighlights"
+  },
+  "autolinking": {
+    "FidarynHighlights": {
+      "all": {
+        "language": "c++",
+        "implementationClassName": "HybridFidarynHighlights"
+      }
+    }
+  },
+  "ignorePaths": ["node_modules", "Vendor"]
+}

@@ -1,0 +1,76 @@
+@media (width >= 48rem) {
+  [data-workspace-frame] {
+    --workspace-frame-color: var(--color-sidebar);
+    --workspace-inset-radius: 14px;
+    --workspace-inset-edge: color-mix(in srgb, var(--ring) 14%, var(--border));
+    background-color: var(--workspace-frame-color);
+    box-shadow: inset 0 1px 0 color-mix(in srgb, white 10%, transparent);
+  }
+
+  [data-workspace-frame] > [data-slot="sidebar"] > [data-app-sidebar] {
+    border-color: transparent;
+  }
+
+  [data-workspace-frame]
+    > [data-slot="sidebar"]
+    > [data-app-sidebar]
+    > [data-slot="sidebar-inner"] {
+    background: transparent;
+  }
+
+  [data-workspace-frame]
+    > [data-slot="sidebar-inset"]:has(
+      [data-workspace-page-header],
+      [data-workspace-chat] [data-chat-header]
+    ) {
+    background: transparent;
+    isolation: isolate;
+
+    &::before {
+      content: "";
+      position: absolute;
+      inset: var(--workspace-topbar-height) 0 0;
+      z-index: -1;
+      border-top-left-radius: var(--workspace-inset-radius);
+      background: var(--background) var(--surface-grain);
+      background-size: var(--surface-grain-size);
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: var(--workspace-topbar-height) 0 0;
+      pointer-events: none;
+      border-top: 1px solid var(--workspace-inset-edge);
+      border-left: 1px solid var(--workspace-inset-edge);
+      border-top-left-radius: var(--workspace-inset-radius);
+    }
+
+    & [data-workspace-page-header],
+    & [data-workspace-chat],
+    & [data-workspace-chat] > [data-chat-column] > [data-chat-header],
+    &
+      [data-workspace-chat]
+      > [data-chat-column]
+      [data-chat-canvas]
+      > [data-workspace-area="conversation"],
+    & :has(> [data-workspace-page-header]),
+    & [data-preview-panel-mode="inline"]:has([data-right-panel-tabbar]) {
+      background-color: transparent;
+    }
+
+    & [data-workspace-page-header] {
+      border-bottom-color: transparent;
+    }
+
+    & [data-preview-panel-mode="inline"]:has([data-right-panel-tabbar]) {
+      border-left-color: transparent;
+    }
+
+    &
+      [data-preview-panel-mode="inline"][data-preview-panel-maximized="false"]
+      [data-right-panel-surface-content] {
+      border-left: 1px solid var(--border);
+    }
+  }
+}

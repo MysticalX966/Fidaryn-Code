@@ -1,0 +1,110 @@
+name: Release macOS
+
+# Builds the macOS arm64 CLI archive and desktop app for an existing GitHub release and uploads them.
+# Windows and Linux are built outside Actions; this workflow only adds the Mac files to that release.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Release version without the leading v, for example 0.1.18. The release v<version> must exist.
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-mac-${{ inputs.version }}
+  cancel-in-progress: false
+
+jobs:
+  mac_arm64:
+    name: macOS arm64
+    if: github.repository == 'MysticalX966/Fidaryn-Code'
+    runs-on: macos-26
+    timeout-minutes: 90
+    env:
+      VERSION: ${{ inputs.version }}
+      GH_TOKEN: ${{ github.token }}
+      CSC_IDENTITY_AUTO_DISCOVERY: "false"
+    steps:
+      - name: Check the release exists
+        run: gh release view "v$VERSION" --repo "$GITHUB_REPOSITORY" --json tagName --jq .tagName
+
+      - name: Show Xcode
+        run: xcodebuild -version
+
+      - name: Checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          sparse-checkout: |
+            /*
+            !/.repos/
+          sparse-checkout-cone-mode: false
+
+      - name: Setup Node
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
+        with:
+          node-version: 26.13.1
+
+      - name: Install dependencies
+        run: |
+          npm install -g pnpm@12.14.0
+          pnpm install --frozen-lockfile
+          echo "$GITHUB_WORKSPACE/node_modules/.bin" >> "$GITHUB_PATH"
+
+      - name: Set release versions and public build values
+        run: |
+          node scripts/update-release-package-versions.ts "$VERSION"
+          # The public relay and Clerk values the app ships with live in .env.example.
+          grep -E "^(FIDARYN_CLERK_PUBLISHABLE_KEY|FIDARYN_CLERK_JWT_TEMPLATE|FIDARYN_CLERK_CLI_OAUTH_CLIENT_ID|FIDARYN_RELAY_URL)=" .env.example >> "$GITHUB_ENV"
+
+      - name: Build resource monitor
+        run: |
+          rustup target add aarch64-apple-darwin
+          cargo build --locked --release --manifest-path native/resource-monitor/Cargo.toml --target aarch64-apple-darwin
+          mkdir -p "$RUNNER_TEMP/cli-resource-monitor/darwin-arm64"
+          cp native/resource-monitor/target/aarch64-apple-darwin/release/fidaryn-resource-monitor "$RUNNER_TEMP/cli-resource-monitor/darwin-arm64/"
+
+      - name: Build bundle
+        run: vp run build:desktop:bundle
+
+      - name: Build CLI archive
+        run: |
+          node apps/server/scripts/cli.ts build-exe
+          node scripts/build-cli-archive.ts --platform mac --arch arm64 --version "$VERSION" \
+            --resource-monitor-dir "$RUNNER_TEMP/cli-resource-monitor" --output-dir release-cli
+
+      - name: Smoke-test CLI archive
+        run: node scripts/smoke-cli-archive.ts --archive "release-cli/fidaryn-$VERSION-darwin-arm64.tar.gz" --expect-version "$VERSION"
+
+      - name: Build desktop app
+        env:
+          FIDARYN_DESKTOP_REUSE_RESOURCE_MONITOR: "true"
+        run: |
+          node scripts/build-desktop-artifact.ts --platform mac --target dmg --arch arm64 \
+            --build-version "$VERSION" --skip-build --verbose --output-dir release-desktop
+          ls -la release-desktop
+
+      - name: Check app signature
+        run: |
+          app_zip="$(ls release-desktop/*.zip | head -1)"
+          check_dir="$(mktemp -d)"
+          ditto -x -k "$app_zip" "$check_dir"
+          app="$(ls -d "$check_dir"/*.app | head -1)"
+          codesign --verify --deep --strict --verbose=2 "$app"
+          codesign -dv "$app" 2>&1 | grep -E 'Signature|Identifier|TeamIdentifier'
+          grep -q "Fidaryn-Code" "$app/Contents/Resources/app-update.yml"
+
+      - name: Upload to release
+        run: |
+          gh release download "v$VERSION" --repo "$GITHUB_REPOSITORY" --pattern SHA256SUMS --dir sums --clobber
+          archive="fidaryn-$VERSION-darwin-arm64.tar.gz"
+          grep -v " $archive\$" sums/SHA256SUMS > SHA256SUMS || true
+          (cd release-cli && shasum -a 256 "$archive") >> SHA256SUMS
+          cat SHA256SUMS
+          files=(release-cli/"$archive" SHA256SUMS)
+          for f in release-desktop/*.dmg release-desktop/*.zip release-desktop/*.blockmap release-desktop/latest-mac.yml; do
+            [[ -f "$f" ]] && files+=("$f")
+          done
+          gh release upload "v$VERSION" --repo "$GITHUB_REPOSITORY" --clobber "${files[@]}"
